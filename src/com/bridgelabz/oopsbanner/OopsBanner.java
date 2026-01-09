@@ -1,9 +1,19 @@
 package com.bridgelabz.oopsbanner;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class OopsBanner {
 
     public static void main(String[] args) {
-        CharacterPattern oPattern = new CharacterPattern(new String[]{
+        Map<Character, String[]> characterMap = createCharacterMap();
+        String message = "OOPS";
+        displayBanner(message, characterMap);
+    }
+    private static Map<Character, String[]> createCharacterMap() {
+        Map<Character, String[]> charMap = new HashMap<>();
+
+        charMap.put('O', new String[]{
                 "   ***    ",
                 " **   **  ",
                 "**     ** ",
@@ -13,7 +23,7 @@ public class OopsBanner {
                 "   ***    "
         });
 
-        CharacterPattern pPattern = new CharacterPattern(new String[]{
+        charMap.put('P', new String[]{
                 "******   ",
                 "**    ** ",
                 "**    ** ",
@@ -23,7 +33,7 @@ public class OopsBanner {
                 "**       "
         });
 
-        CharacterPattern sPattern = new CharacterPattern(new String[]{
+        charMap.put('S', new String[]{
                 " *****   ",
                 "**       ",
                 "**       ",
@@ -33,27 +43,18 @@ public class OopsBanner {
                 " *****   "
         });
 
-        CharacterPattern[] word = {oPattern, oPattern, pPattern, sPattern};
-
-
-        for (int i = 0; i < 7; i++) {
-            for (CharacterPattern pattern : word) {
-                System.out.print(pattern.getLine(i) + "  ");
-            }
-            System.out.println();
-        }
+        return charMap;
     }
+    private static void displayBanner(String message, Map<Character, String[]> charMap) {
+        int height = charMap.get(message.charAt(0)).length;
 
+        for (int line = 0; line < height; line++) {
+            StringBuilder row = new StringBuilder();
 
-    static class CharacterPattern {
-        private final String[] pattern;
-
-        public CharacterPattern(String[] pattern) {
-            this.pattern = pattern;
-        }
-
-        public String getLine(int index) {
-            return pattern[index];
+            for (char ch : message.toCharArray()) {
+                row.append(charMap.get(ch)[line]).append("  ");
+            }
+            System.out.println(row);
         }
     }
 }
